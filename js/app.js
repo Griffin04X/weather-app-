@@ -24,9 +24,9 @@ temperatureMaxValue.textContent = weather.temperatureMaximum;
 temperatureMinValue.textContent = weather.temperatureMinimum
 
 }
-weather.temperature = "26°";
-weather.condition = "آفتابی";
-weather.temperatureMaximum = "28°";
-weather.temperatureMinimum = "23°";
+weather.temperature = "25°";
+weather.condition = "افتابی";
+weather.temperatureMaximum = "25°";
+weather.temperatureMinimum = "22°";
 
 renderWeather();
