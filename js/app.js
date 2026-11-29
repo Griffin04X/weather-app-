@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const temperatureElement = document.querySelector(".temperature");
 
 const conditionElement = document.querySelector(".condition");
@@ -30,3 +31,5 @@ weather.temperatureMaximum = "25°";
 weather.temperatureMinimum = "22°";
 
 renderWeather();
+=======
+>>>>>>> parent of 212012e (added-the-js-to-code-htmlUpdated)
