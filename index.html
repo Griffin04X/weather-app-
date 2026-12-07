@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -8,6 +7,7 @@
   <title>Weather App</title>
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/search-suggestions.css">
   <script src="js/app.js" defer></script>
 </head>
 
@@ -68,43 +68,47 @@
         سه‌شنبه ۱۴ شهریور
       </div>
 
-      <div class="search-wrapper">
+    </header>
 
-        <div class="search-box">
+    
+    <section class="search-wrapper" aria-label="جست‌وجوی شهر">
+      <div class="search-box">
+        <input
+          class="search-input"
+          type="text"
+          value="تهران، تهران"
+          aria-label="جست‌وجوی شهر"
+          autocomplete="off"
+        >
 
-          <input
-            class="search-input"
-            type="text"
-            value="تهران، تهران"
-            aria-label="جست‌وجوی شهر"
-          >
-
-          <svg
-            class="search-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M12 22S20 14.5 20 9A8 8 0 1 0 4 9C4 14.5 12 22 12 22Z"
-              stroke="#FFFFFF"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            />
-            <circle
-              cx="12"
-              cy="9"
-              r="2.5"
-              stroke="#FFFFFF"
-              stroke-width="1.5"
-            />
-          </svg>
-
-        </div>
-
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 22S20 14.5 20 9A8 8 0 1 0 4 9C4 14.5 12 22 12 22Z"
+            stroke="#FFFFFF"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <circle
+            cx="12"
+            cy="9"
+            r="2.5"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+          />
+        </svg>
       </div>
 
-    </header>
+      <div class="search-suggestions" aria-label="شهرهای پیشنهادی"></div>
+
+     
+      <span class="search-hidden-left-icon" aria-hidden="true"></span>
+    </section>
 
     <div class="container">
 
@@ -260,6 +264,9 @@
       </section>
 
     </div>
+
+   
+    <div class="search-overlay" aria-hidden="true"></div>
 
   </main>
 
