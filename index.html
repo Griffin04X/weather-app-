@@ -7,121 +7,268 @@
   <title>Weather App</title>
 
   <link rel="stylesheet" href="css/style.css">
-
+  <link rel="stylesheet" href="css/search-suggestions.css">
   <script src="js/app.js" defer></script>
 </head>
 
 <body>
-  
+
   <main class="weather-page">
-   <div class="background-waves">
 
-    
-    <svg class="wave wave-1"
-         viewBox="0 0 1439 130"
-         preserveAspectRatio="none">
+    <div class="background-waves">
+
+      <svg class="wave wave-1" viewBox="0 0 1439 130" preserveAspectRatio="none">
         <path
-            d="M0 0C292.404 0 292.404 80.6385 584.802 80.6385C877.206 80.6385 877.206 0 1169.61 0C1300.08 0 1372.34 16.0555 1438.33 33.8382C1438.16 67.6645 1438.08 99.6791 1438.08 129.882H0L0 0Z"
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            fill="white"
-            fill-opacity="0.05"
+          d="M0 0C292.404 0 292.404 80.6385 584.802 80.6385C877.206 80.6385 877.206 0 1169.61 0C1300.08 0 1372.34 16.0555 1438.33 33.8382C1438.16 67.6645 1438.08 99.6791 1438.08 129.882H0L0 0Z"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          fill="white"
+          fill-opacity="0.05"
         />
-    </svg>
+      </svg>
 
-   
-    <svg class="wave wave-2"
-         viewBox="0 0 1439 262"
-         preserveAspectRatio="none">
+      <svg class="wave wave-2" viewBox="0 0 1439 262" preserveAspectRatio="none">
         <path
-            opacity="0.5"
-            d="M0 10.9324C169.353 47.3267 206.819 162.099 437.8 162.099C712.308 162.099 712.308 0 986.816 0C1225.05 0 1254.48 122.095 1438.08 154.358C1438.08 200.211 1438.08 235.788 1438.08 261.087H0C2.55659 142.63 2.55659 59.2447 0 10.9324Z"
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            fill="white"
-            fill-opacity="0.05"
+          opacity="0.5"
+          d="M0 10.9324C169.353 47.3267 206.819 162.099 437.8 162.099C712.308 162.099 712.308 0 986.816 0C1225.05 0 1254.48 122.095 1438.08 154.358C1438.08 200.211 1438.08 235.788 1438.08 261.087H0C2.55659 142.63 2.55659 59.2447 0 10.9324Z"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          fill="white"
+          fill-opacity="0.05"
         />
-    </svg>
+      </svg>
 
-    
-    <svg class="wave wave-3"
-         viewBox="0 0 1440 222"
-         preserveAspectRatio="none">
+      <svg class="wave wave-3" viewBox="0 0 1440 222" preserveAspectRatio="none">
         <path
-            opacity="0.3"
-            d="M0 121.265C145.626 84.7244 188.952 0 409.026 0C689.6 0 689.6 137.716 970.186 137.716C1216.78 137.716 1243.99 31.3408 1438.08 5.57182C1440.64 60.6939 1440.64 132.775 1438.08 221.814H0C0 186.708 0 153.192 0 121.265Z"
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            fill="white"
-            fill-opacity="0.05"
+          opacity="0.3"
+          d="M0 121.265C145.626 84.7244 188.952 0 409.026 0C689.6 0 689.6 137.716 970.186 137.716C1216.78 137.716 1243.99 31.3408 1438.08 5.57182C1440.64 60.6939 1440.64 132.775 1438.08 221.814H0C0 186.708 0 153.192 0 121.265Z"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          fill="white"
+          fill-opacity="0.05"
         />
-    </svg>
+      </svg>
 
-    
-    <svg class="wave wave-4"
-         viewBox="0 0 1439 178"
-         preserveAspectRatio="none">
+      <svg class="wave wave-4" viewBox="0 0 1439 178" preserveAspectRatio="none">
         <path
-            opacity="0.3"
-            d="M0 106.338C25.5417 108.882 53.615 110.319 85.6287 110.319C366.209 110.319 366.209 0 646.789 0C927.363 0 927.363 110.319 1207.95 110.319C1316.88 110.319 1380.9 93.6905 1438.08 73.3456C1438.08 120.058 1438.08 154.838 1438.08 177.687H0C0 154.838 0 131.055 0 106.338Z"
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            fill="white"
-            fill-opacity="0.05"
+          opacity="0.3"
+          d="M0 106.338C25.5417 108.882 53.615 110.319 85.6287 110.319C366.209 110.319 366.209 0 646.789 0C927.363 0 927.363 110.319 1207.95 110.319C1316.88 110.319 1380.9 93.6905 1438.08 73.3456C1438.08 120.058 1438.08 154.838 1438.08 177.687H0C0 154.838 0 131.055 0 106.338Z"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          fill="white"
+          fill-opacity="0.05"
         />
-    </svg>
-
-</div>
-
-    <section class="current-weather">
-
-    
-    <img
-        class="weather-icon"
-        src="/images/Sun cloud angled rain.png"
-        alt="وضعیت آب و هوا"
-    >
-
-    
-    <div class="weather-info">
-
-        
-        <div class="temperature-condition">
-
-            <div class="temperature">
-                ۱۴°
-            </div>
-
-            <div class="condition">
-                باران ملایم
-            </div>
-
-        </div>
-
-        
-        <div class="temperature-range">
-
-            <div class="temperature-item minimum">
-                <span>۱۷°</span>
-                <span>حداقل</span>
-            </div>
-
-            <div class="temperature-item maximum">
-                
-                <span>۲۱°</span>
-                <span>حداکثر</span>
-            </div>
-
-        </div>
+      </svg>
 
     </div>
 
-</section>
+    <header class="page-header">
+
+      <div class="page-date">
+        سه‌شنبه ۱۴ شهریور
+      </div>
+
+    </header>
 
     
+    <section class="search-wrapper" aria-label="جست‌وجوی شهر">
+      <div class="search-box">
+        <input
+          class="search-input"
+          type="text"
+          value="تهران، تهران"
+          aria-label="جست‌وجوی شهر"
+          autocomplete="off"
+        >
+
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 22S20 14.5 20 9A8 8 0 1 0 4 9C4 14.5 12 22 12 22Z"
+            stroke="#FFFFFF"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <circle
+            cx="12"
+            cy="9"
+            r="2.5"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+          />
+        </svg>
+      </div>
+
+      <div class="search-suggestions" aria-label="شهرهای پیشنهادی"></div>
+
+     
+      <span class="search-hidden-left-icon" aria-hidden="true"></span>
+    </section>
+
+    <div class="container">
+
+      <section class="current-weather">
+
+        <div class="weather-content">
+
+          <img
+            class="weather-icon"
+            src="/images/Sun cloud angled rain.png"
+            alt="وضعیت آب و هوا"
+          >
+
+          <div class="weather-info">
+
+            <div class="temperature-condition">
+              <div class="temperature">۱۴°</div>
+              <div class="condition">باران ملایم</div>
+            </div>
+
+            <div class="temperature-range">
+
+              <div class="temperature-item minimum">
+                <span>۱۷°</span>
+                <span>حداقل</span>
+              </div>
+
+              <div class="temperature-item maximum">
+                <span>۲۱°</span>
+                <span>حداکثر</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="weather-forecast">
+
+        <header class="forecast-header">
+
+          <h2 class="forecast-title">پیش‌بینی روزهای آینده</h2>
+
+          <svg
+            class="forecast-calendar-icon"
+            viewBox="0 0 20 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 2.33333H19C19.2652 2.33333 19.5196 2.45625 19.7071 2.67504C19.8946 2.89383 20 3.19058 20 3.5V22.1667C20 22.4761 19.8946 22.7728 19.7071 22.9916C19.5196 23.2104 19.2652 23.3333 19 23.3333H1C0.734784 23.3333 0.48043 23.2104 0.292893 22.9916C0.105357 22.7728 0 22.4761 0 22.1667V3.5C0 3.19058 0.105357 2.89383 0.292893 2.67504C0.48043 2.45625 0.734784 2.33333 1 2.33333H5V0H7V2.33333H13V0H15V2.33333ZM18 9.33333V4.66667H15V7H13V4.66667H7V7H5V4.66667H2V9.33333H18ZM18 11.6667H2V21H18V11.6667ZM4 14H9V18.6667H4V14Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+
+        </header>
+
+        <div class="forecast-list">
+
+          <div class="forecast-row">
+            <div class="forecast-temperatures">
+              <span class="forecast-temperature forecast-minimum forecast-min-wed">۱۱° حداقل</span>
+              <span class="forecast-temperature forecast-maximum forecast-max-wed">۱۸° حداکثر</span>
+            </div>
+
+            <div class="forecast-weather-icon">
+              <img src="/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" alt="">
+            </div>
+
+            <span class="forecast-day">چهارشنبه</span>
+          </div>
+
+          <div class="forecast-divider"></div>
+
+          <div class="forecast-row">
+            <div class="forecast-temperatures">
+              <span class="forecast-temperature forecast-minimum forecast-min-thu">۱۰° حداقل</span>
+              <span class="forecast-temperature forecast-maximum forecast-max-thu">۱۵° حداکثر</span>
+            </div>
+
+            <div class="forecast-weather-icon">
+              <img src="/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" alt="">
+            </div>
+
+            <span class="forecast-day forecast-day-small">پنج‌شنبه</span>
+          </div>
+
+          <div class="forecast-divider"></div>
+
+          <div class="forecast-row">
+            <div class="forecast-temperatures">
+              <span class="forecast-temperature forecast-minimum forecast-min-fri">۷° حداقل</span>
+              <span class="forecast-temperature forecast-maximum forecast-max-fri">۱۲° حداکثر</span>
+            </div>
+
+            <div class="forecast-weather-icon">
+              <img src="/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png" alt="">
+            </div>
+
+            <span class="forecast-day">جمعه</span>
+          </div>
+
+          <div class="forecast-divider"></div>
+
+          <div class="forecast-row">
+            <div class="forecast-temperatures">
+              <span class="forecast-temperature forecast-minimum forecast-min-sat">۵° حداقل</span>
+              <span class="forecast-temperature forecast-maximum forecast-max-sat">۹° حداکثر</span>
+            </div>
+
+            <div class="forecast-weather-icon">
+              <img src="/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png" alt="">
+            </div>
+
+            <span class="forecast-day">شنبه</span>
+          </div>
+
+          <div class="forecast-divider"></div>
+
+          <div class="forecast-row">
+            <div class="forecast-temperatures">
+              <span class="forecast-temperature forecast-minimum forecast-min-sun">۱۱° حداقل</span>
+              <span class="forecast-temperature forecast-maximum forecast-max-sun">۱۴° حداکثر</span>
+            </div>
+
+            <div class="forecast-weather-icon">
+              <img src="/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png" alt="">
+            </div>
+
+            <span class="forecast-day">یک‌شنبه</span>
+          </div>
+
+          <div class="forecast-divider"></div>
+
+          <div class="forecast-row">
+            <div class="forecast-temperatures">
+              <span class="forecast-temperature forecast-minimum forecast-min-mon">۱۷° حداقل</span>
+              <span class="forecast-temperature forecast-maximum forecast-max-mon">۲۴° حداکثر</span>
+            </div>
+
+            <div class="forecast-weather-icon">
+              <img src="/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" alt="">
+            </div>
+
+            <span class="forecast-day">دوشنبه</span>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
 
    
+    <div class="search-overlay" aria-hidden="true"></div>
+
   </main>
-  
+
 </body>
 </html>
