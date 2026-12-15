@@ -604,3 +604,45 @@ body {
 .forecast-row:nth-child(11) {
   order: 10;
 }
+
+.weather-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.weather-page.is-loading .weather-loading-overlay {
+  display: flex;
+}
+
+.weather-page.is-loading .container {
+  opacity: 0;
+}
+
+.spinner-gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+}
+
+.spinner-svg {
+  display: block;
+  width: 82px;
+  height: 82px;
+  animation: weatherSpinnerRotate 1s linear infinite;
+}
+
+@keyframes weatherSpinnerRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
