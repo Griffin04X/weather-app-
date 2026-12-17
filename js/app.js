@@ -153,13 +153,14 @@ function formatDegree(value) {
   return `${toPersianDigits(Math.round(value))}°`;
 }
 
+
 function getWmoWeatherMeta(code) {
   const numericCode = Number(code);
 
   if (numericCode === 0) {
     return {
       condition: "هوای صاف",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.clear,
       forecastIcon: FORECAST_ICONS.clear
     };
   }
@@ -167,7 +168,7 @@ function getWmoWeatherMeta(code) {
   if (numericCode === 1) {
     return {
       condition: "کمی ابری",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.partlyCloudy,
       forecastIcon: FORECAST_ICONS.partlyCloudy
     };
   }
@@ -175,7 +176,7 @@ function getWmoWeatherMeta(code) {
   if (numericCode === 2) {
     return {
       condition: "نیمه‌ابری",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.partlyCloudy,
       forecastIcon: FORECAST_ICONS.partlyCloudy
     };
   }
@@ -183,7 +184,7 @@ function getWmoWeatherMeta(code) {
   if (numericCode === 3) {
     return {
       condition: "ابری",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.cloudy,
       forecastIcon: FORECAST_ICONS.cloudy
     };
   }
@@ -191,7 +192,7 @@ function getWmoWeatherMeta(code) {
   if (numericCode === 45 || numericCode === 48) {
     return {
       condition: "مه‌آلود",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.fog,
       forecastIcon: FORECAST_ICONS.fog
     };
   }
@@ -205,7 +206,7 @@ function getWmoWeatherMeta(code) {
   ) {
     return {
       condition: "باران نم‌نم",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.rain,
       forecastIcon: FORECAST_ICONS.rain
     };
   }
@@ -219,7 +220,7 @@ function getWmoWeatherMeta(code) {
   ) {
     return {
       condition: numericCode === 80 || numericCode === 81 ? "رگبار" : "بارندگی",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.rain,
       forecastIcon: FORECAST_ICONS.rain
     };
   }
@@ -227,7 +228,7 @@ function getWmoWeatherMeta(code) {
   if (numericCode === 65 || numericCode === 67 || numericCode === 82) {
     return {
       condition: "باران شدید",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.rain,
       forecastIcon: FORECAST_ICONS.rain
     };
   }
@@ -242,7 +243,7 @@ function getWmoWeatherMeta(code) {
   ) {
     return {
       condition: "برف",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.snow,
       forecastIcon: FORECAST_ICONS.snow
     };
   }
@@ -250,17 +251,18 @@ function getWmoWeatherMeta(code) {
   if (numericCode === 95 || numericCode === 96 || numericCode === 99) {
     return {
       condition: "رعدوبرق",
-      currentIcon: DEFAULT_CURRENT_ICON,
+      currentIcon: FORECAST_ICONS.thunderstorm,
       forecastIcon: FORECAST_ICONS.thunderstorm
     };
   }
 
   return {
     condition: "نامشخص",
-    currentIcon: DEFAULT_CURRENT_ICON,
+    currentIcon: FORECAST_ICONS.unknown,
     forecastIcon: FORECAST_ICONS.unknown
   };
 }
+
 
 function getPersianWeekdayFromIsoDate(isoDateStr) {
   if (typeof isoDateStr !== "string") {
