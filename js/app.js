@@ -37,25 +37,30 @@ const NIGHT_FORECAST_ICON_MAP = {
 let themeIntervalId = null;
 
 const citySuggestions = [
+  { name: "تهران، تهران",
+    condition: "باران ملایم",
+    latitude: 35.69,
+    longitude: 51.39 },
+
   { name: "شیراز، فارس",
     condition: "آفتابی",
     latitude: 29.59,
-    longitude: 52.58},
+    longitude: 52.58 },
 
   { name: "شیروان، خراسان شمالی",
-     condition: "ابری",
-      latitude: 37.44,
-       longitude: 60.83 },
+    condition: "ابری",
+    latitude: 37.44,
+    longitude: 60.83 },
 
   { name: "شیرگاه، مازندران",
     condition: "باران ملایم",
-     latitude: 36.64,
-      longitude: 53.52 },
+    latitude: 36.64,
+    longitude: 53.52 },
 
   { name: "شیرود، مازندران",
     condition: "نیمه‌ابری",
     latitude: 36.45,
-     longitude: 53.22 }
+    longitude: 53.22 }
 ];
 
 const staticWeatherData = {
