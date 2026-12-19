@@ -3,11 +3,9 @@
     top: 68px;
     right: 58px;
     z-index: 10;
-
     width: 418px;
     height: 50px;
     margin: 0;
-
     gap: 0;
     align-items: stretch;
 }
@@ -25,16 +23,12 @@
     top: calc(100% + 8px);
     right: 0;
     z-index: 20;
-
     display: none;
     flex-direction: column;
-
     width: 418px;
     height: 186px;
     padding: 6px 20px;
-
     box-sizing: border-box;
-
     background: #FFFFFF;
     border-radius: 16px;
 

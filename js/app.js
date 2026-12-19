@@ -14,6 +14,28 @@ const forecastListElement = document.querySelector(".forecast-list");
 
 const FORECAST_ROW_COUNT = 6;
 
+const NIGHT_ICON_MAP = {
+  "/images/Sun cloud angled rain.png": "/images/night-icons/Moon cloud angled rain.png"
+};
+
+const NIGHT_CONDITION_ICON_MAP = {
+  "باران ملایم": "/images/night-icons/Moon cloud little rain.png",
+  "آفتابی": "/images/night-icons/Moon stars.png",
+  "ابری": "/images/night-icons/Moon cloud.png",
+  "نیمه‌ابری": "/images/night-icons/Moon cloud.png"
+};
+
+const NIGHT_FORECAST_ICON_MAP = {
+  "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png": "/images/night-icons/Moon cloud little rain.png",
+  "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png": "/images/night-icons/Moon cloud mid rain.png",
+  "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png": "/images/night-icons/Moon cloud snow.png",
+  "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png": "/images/night-icons/Moon cloud.png",
+  "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png": "/images/night-icons/Moon stars.png",
+  "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png": "/images/night-icons/Moon.png"
+};
+
+let themeIntervalId = null;
+
 const citySuggestions = [
   { name: "شیراز، فارس",
     condition: "آفتابی",
@@ -128,6 +150,64 @@ const weather = {
   forecast: staticWeatherData[initialCityName].forecast.slice(0, FORECAST_ROW_COUNT)
 };
 
+function isNightTime(date = new Date()) {
+  const hour = date.getHours();
+  return hour >= 18 || hour < 6;
+}
+
+function resolveWeatherIcon(dayIcon, isNight = isNightTime(), condition = weather.condition) {
+  if (!dayIcon) {
+    return dayIcon;
+  }
+
+  if (!isNight) {
+    return dayIcon;
+  }
+
+  if (condition && NIGHT_CONDITION_ICON_MAP[condition]) {
+    return NIGHT_CONDITION_ICON_MAP[condition];
+  }
+
+  return NIGHT_ICON_MAP[dayIcon] || dayIcon;
+}
+
+function resolveForecastIcon(dayIcon, isNight = isNightTime()) {
+  if (!dayIcon) {
+    return dayIcon;
+  }
+
+  if (!isNight) {
+    return dayIcon;
+  }
+
+  return NIGHT_FORECAST_ICON_MAP[dayIcon] || dayIcon;
+}
+
+function applyThemeBySystemTime() {
+  const nightActive = isNightTime();
+
+  if (weatherPage) {
+    weatherPage.classList.toggle("night", nightActive);
+  }
+
+  if (weatherIconElement && weather.icon) {
+    weatherIconElement.src = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
+  }
+}
+
+function startThemeScheduler() {
+  applyThemeBySystemTime();
+
+  if (themeIntervalId !== null) {
+    clearInterval(themeIntervalId);
+  }
+
+  themeIntervalId = window.setInterval(() => {
+    applyThemeBySystemTime();
+    renderWeather();
+  }, 60 * 60 * 1000);
+}
+
 function toPersianDigits(value) {
   const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
   return String(value).replace(/\d/g, (digit) => persianDigits[Number(digit)]);
@@ -202,6 +282,7 @@ function renderForecastRows(forecastItems) {
 
   forecastListElement.replaceChildren();
 
+  const nightActive = isNightTime();
   const itemsToRender = Array.isArray(forecastItems)
     ? forecastItems.slice(0, FORECAST_ROW_COUNT)
     : [];
@@ -224,7 +305,7 @@ function renderForecastRows(forecastItems) {
     }
 
     if (iconImg) {
-      iconImg.src = dayItem.icon;
+      iconImg.src = resolveForecastIcon(dayItem.icon, nightActive);
       iconImg.alt = dayItem.day || "";
     }
 
@@ -246,12 +327,18 @@ function renderForecastRows(forecastItems) {
 }
 
 function renderWeather() {
+  const nightActive = isNightTime();
+
+  if (weatherPage) {
+    weatherPage.classList.toggle("night", nightActive);
+  }
+
   if (searchInput) {
     searchInput.value = weather.city;
   }
 
   if (weatherIconElement && weather.icon) {
-    weatherIconElement.src = weather.icon;
+    weatherIconElement.src = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
   }
 
   if (temperatureElement) {
@@ -375,4 +462,5 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderSuggestions();
+startThemeScheduler();
 renderWeather();
