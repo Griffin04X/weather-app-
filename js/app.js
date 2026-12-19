@@ -1,3 +1,4 @@
+
 const weatherPage = document.querySelector(".weather-page");
 const searchWrapper = document.querySelector(".search-wrapper");
 const searchBox = document.querySelector(".search-box");
@@ -15,7 +16,8 @@ const forecastListElement = document.querySelector(".forecast-list");
 const FORECAST_ROW_COUNT = 6;
 
 const NIGHT_ICON_MAP = {
-  "/images/Sun cloud angled rain.png": "/images/night-icons/Moon cloud angled rain.png"
+  "/images/Sun cloud angled rain.png":
+    "/images/night-icons/Moon cloud angled rain.png"
 };
 
 const NIGHT_CONDITION_ICON_MAP = {
@@ -26,41 +28,53 @@ const NIGHT_CONDITION_ICON_MAP = {
 };
 
 const NIGHT_FORECAST_ICON_MAP = {
-  "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png": "/images/night-icons/Moon cloud little rain.png",
-  "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png": "/images/night-icons/Moon cloud mid rain.png",
-  "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png": "/images/night-icons/Moon cloud snow.png",
-  "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png": "/images/night-icons/Moon cloud.png",
-  "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png": "/images/night-icons/Moon stars.png",
-  "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png": "/images/night-icons/Moon.png"
+  "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png":
+    "/images/night-icons/Moon cloud little rain.png",
+  "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png":
+    "/images/night-icons/Moon cloud mid rain.png",
+  "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png":
+    "/images/night-icons/Moon cloud snow.png",
+  "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png":
+    "/images/night-icons/Moon cloud.png",
+  "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png":
+    "/images/night-icons/Moon stars.png",
+  "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png":
+    "/images/night-icons/Moon.png"
 };
 
 let themeIntervalId = null;
 
 const citySuggestions = [
-  { name: "تهران، تهران",
+  {
+    name: "تهران، تهران",
     condition: "باران ملایم",
     latitude: 35.69,
-    longitude: 51.39 },
-
-  { name: "شیراز، فارس",
+    longitude: 51.39
+  },
+  {
+    name: "شیراز، فارس",
     condition: "آفتابی",
     latitude: 29.59,
-    longitude: 52.58 },
-
-  { name: "شیروان، خراسان شمالی",
+    longitude: 52.58
+  },
+  {
+    name: "شیروان، خراسان شمالی",
     condition: "ابری",
     latitude: 37.44,
-    longitude: 60.83 },
-
-  { name: "شیرگاه، مازندران",
+    longitude: 60.83
+  },
+  {
+    name: "شیرگاه، مازندران",
     condition: "باران ملایم",
     latitude: 36.64,
-    longitude: 53.52 },
-
-  { name: "شیرود، مازندران",
+    longitude: 53.52
+  },
+  {
+    name: "شیرود، مازندران",
     condition: "نیمه‌ابری",
     latitude: 36.45,
-    longitude: 53.22 }
+    longitude: 53.22
+  }
 ];
 
 const staticWeatherData = {
@@ -79,6 +93,7 @@ const staticWeatherData = {
       { day: "دوشنبه", min: 17, max: 24, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
     ]
   },
+
   "شیراز، فارس": {
     temperature: 26,
     condition: "آفتابی",
@@ -94,6 +109,7 @@ const staticWeatherData = {
       { day: "دوشنبه", min: 18, max: 31, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
     ]
   },
+
   "شیروان، خراسان شمالی": {
     temperature: 16,
     condition: "ابری",
@@ -109,6 +125,7 @@ const staticWeatherData = {
       { day: "دوشنبه", min: 12, max: 21, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
     ]
   },
+
   "شیرگاه، مازندران": {
     temperature: 18,
     condition: "باران ملایم",
@@ -124,6 +141,7 @@ const staticWeatherData = {
       { day: "دوشنبه", min: 16, max: 23, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
     ]
   },
+
   "شیرود، مازندران": {
     temperature: 20,
     condition: "نیمه‌ابری",
@@ -161,11 +179,7 @@ function isNightTime(date = new Date()) {
 }
 
 function resolveWeatherIcon(dayIcon, isNight = isNightTime(), condition = weather.condition) {
-  if (!dayIcon) {
-    return dayIcon;
-  }
-
-  if (!isNight) {
+  if (!dayIcon || !isNight) {
     return dayIcon;
   }
 
@@ -177,11 +191,7 @@ function resolveWeatherIcon(dayIcon, isNight = isNightTime(), condition = weathe
 }
 
 function resolveForecastIcon(dayIcon, isNight = isNightTime()) {
-  if (!dayIcon) {
-    return dayIcon;
-  }
-
-  if (!isNight) {
+  if (!dayIcon || !isNight) {
     return dayIcon;
   }
 
@@ -208,7 +218,6 @@ function startThemeScheduler() {
   }
 
   themeIntervalId = window.setInterval(() => {
-    applyThemeBySystemTime();
     renderWeather();
   }, 60 * 60 * 1000);
 }
@@ -237,6 +246,7 @@ function selectCityWeather(cityName, fallbackCondition) {
   }
 
   const defaultData = staticWeatherData[initialCityName];
+
   weather.city = cityName;
   weather.condition = fallbackCondition || defaultData.condition;
   weather.temperatureMinimum = defaultData.temperatureMinimum;
@@ -316,6 +326,7 @@ function renderForecastRows(forecastItems) {
 
     if (dayElement) {
       dayElement.textContent = dayItem.day;
+
       if (dayItem.day === "پنج‌شنبه") {
         dayElement.classList.add("forecast-day-small");
       }
@@ -369,6 +380,7 @@ function openSearchDropdown() {
   if (searchWrapper) {
     searchWrapper.classList.add("is-open");
   }
+
   if (weatherPage) {
     weatherPage.classList.add("is-search-open");
   }
@@ -378,6 +390,7 @@ function closeSearchDropdown() {
   if (searchWrapper) {
     searchWrapper.classList.remove("is-open");
   }
+
   if (weatherPage) {
     weatherPage.classList.remove("is-search-open");
   }
@@ -467,5 +480,5 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderSuggestions();
-startThemeScheduler();
 renderWeather();
+startThemeScheduler();
