@@ -1,4 +1,3 @@
-
 const weatherPage = document.querySelector(".weather-page");
 const searchWrapper = document.querySelector(".search-wrapper");
 const searchBox = document.querySelector(".search-box");
@@ -16,7 +15,7 @@ const forecastListElement = document.querySelector(".forecast-list");
 const FORECAST_ROW_COUNT = 6;
 
 const NIGHT_ICON_MAP = {
-  "/images/Sun cloud angled rain.png":
+  "/images/weather-forecast/Sun cloud angled rain.png":
     "/images/night-icons/Moon cloud angled rain.png"
 };
 
@@ -83,7 +82,7 @@ const staticWeatherData = {
     condition: "باران ملایم",
     temperatureMaximum: 21,
     temperatureMinimum: 17,
-    icon: "/images/Sun cloud angled rain.png",
+    icon: "/images/weather-forecast/Sun cloud angled rain.png",
     forecast: [
       { day: "چهارشنبه", min: 11, max: 18, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
       { day: "پنج‌شنبه", min: 10, max: 15, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
@@ -99,7 +98,7 @@ const staticWeatherData = {
     condition: "آفتابی",
     temperatureMaximum: 31,
     temperatureMinimum: 18,
-    icon: "/images/Sun cloud angled rain.png",
+    icon: "/images/weather-forecast/Sun cloud angled rain.png",
     forecast: [
       { day: "چهارشنبه", min: 17, max: 30, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
       { day: "پنج‌شنبه", min: 18, max: 32, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
@@ -115,7 +114,7 @@ const staticWeatherData = {
     condition: "ابری",
     temperatureMaximum: 20,
     temperatureMinimum: 11,
-    icon: "/images/Sun cloud angled rain.png",
+    icon: "/images/weather-forecast/Sun cloud angled rain.png",
     forecast: [
       { day: "چهارشنبه", min: 10, max: 19, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
       { day: "پنج‌شنبه", min: 9, max: 18, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
@@ -131,7 +130,7 @@ const staticWeatherData = {
     condition: "باران ملایم",
     temperatureMaximum: 22,
     temperatureMinimum: 15,
-    icon: "/images/Sun cloud angled rain.png",
+    icon: "/images/weather-forecast/Sun cloud angled rain.png",
     forecast: [
       { day: "چهارشنبه", min: 15, max: 21, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
       { day: "پنج‌شنبه", min: 14, max: 20, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
@@ -147,7 +146,7 @@ const staticWeatherData = {
     condition: "نیمه‌ابری",
     temperatureMaximum: 24,
     temperatureMinimum: 16,
-    icon: "/images/Sun cloud angled rain.png",
+    icon: "/images/weather-forecast/Sun cloud angled rain.png",
     forecast: [
       { day: "چهارشنبه", min: 16, max: 23, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
       { day: "پنج‌شنبه", min: 15, max: 22, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
@@ -206,7 +205,8 @@ function applyThemeBySystemTime() {
   }
 
   if (weatherIconElement && weather.icon) {
-    weatherIconElement.src = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
+    const resolvedSrc = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
+    weatherIconElement.src = encodeURI(resolvedSrc);
   }
 }
 
@@ -320,7 +320,8 @@ function renderForecastRows(forecastItems) {
     }
 
     if (iconImg) {
-      iconImg.src = resolveForecastIcon(dayItem.icon, nightActive);
+      const resolvedSrc = resolveForecastIcon(dayItem.icon, nightActive);
+      iconImg.src = encodeURI(resolvedSrc);
       iconImg.alt = dayItem.day || "";
     }
 
@@ -354,7 +355,8 @@ function renderWeather() {
   }
 
   if (weatherIconElement && weather.icon) {
-    weatherIconElement.src = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
+    const resolvedSrc = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
+    weatherIconElement.src = encodeURI(resolvedSrc);
   }
 
   if (temperatureElement) {
@@ -482,3 +484,23 @@ document.addEventListener("keydown", (event) => {
 renderSuggestions();
 renderWeather();
 startThemeScheduler();
+
+function getPersianDate() {
+  const date = new Date();
+
+  const formatter = new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+  const parts = formatter.formatToParts(date);
+  const value = (type) => parts.find((part) => part.type === type).value;
+
+  return `${value("weekday")} ${value("day")} ${value("month")} ${value("year")}`;
+}
+
+const pageDate = document.querySelector(".page-date");
+pageDate.textContent = getPersianDate();
