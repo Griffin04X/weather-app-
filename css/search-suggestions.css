@@ -6,7 +6,7 @@
   display: none;
   flex-direction: column;
   width: 418px;
-  height: auto;
+  max-width: calc(100vw - 32px);
   padding: 6px 20px;
   box-sizing: border-box;
   background: #FFFFFF;
@@ -20,24 +20,34 @@
 
 .search-suggestion {
   display: flex;
-  flex-direction: row;
   direction: ltr;
   align-items: center;
   gap: 12px;
   width: 100%;
   min-height: 44px;
-  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   cursor: pointer;
   transition: opacity 0.15s ease;
 }
+
+.search-suggestion:not(:last-child) {
+  border-bottom: 1px solid #EAEAEA;
+}
+
 .search-suggestion:hover {
   opacity: 0.78;
 }
 
-.search-suggestion-name {
-  display: block;
-  flex: 1;
-  min-width: 0;
+.search-suggestion:focus-visible {
+  outline: 2px solid #33AEDF;
+  outline-offset: 2px;
+}
+
+.search-suggestion-name,
+.search-empty {
   direction: rtl;
   text-align: right;
   font-family: 'IRANSansX', sans-serif;
@@ -45,11 +55,21 @@
   font-weight: 500;
   line-height: 24px;
   color: #171717;
+}
+
+.search-suggestion-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-empty {
+  margin: 10px 0;
 }
 
 .search-suggestion-icon {
-  display: block;
   flex: 0 0 24px;
   width: 24px;
   height: 24px;
@@ -60,10 +80,6 @@
   stroke-linejoin: round;
 }
 
-.search-suggestion:not(:last-child) {
-  border-bottom: 1px solid #EAEAEA;
-}
-
 .search-back-button {
   display: none;
 }
@@ -72,12 +88,13 @@
   position: fixed;
   inset: 0;
   z-index: 5;
-  display: none;
   background: rgba(0, 0, 0, 0.6);
-  pointer-events: auto;
-  transition: opacity 0.2s ease;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .weather-page.is-search-open .search-overlay {
-  display: block;
+  opacity: 1;
+  visibility: visible;
 }
