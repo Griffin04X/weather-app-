@@ -2,6 +2,7 @@ const weatherPage = document.querySelector(".weather-page");
 const searchWrapper = document.querySelector(".search-wrapper");
 const searchBox = document.querySelector(".search-box");
 const searchInput = document.querySelector(".search-input");
+const searchBackButton = document.querySelector(".search-back-button");
 const searchSuggestionsContainer = document.querySelector(".search-suggestions");
 const searchOverlay = document.querySelector(".search-overlay");
 
@@ -679,6 +680,13 @@ if (searchInput) {
 
 if (searchOverlay) {
   searchOverlay.addEventListener("click", () => {
+    closeSearchDropdown();
+  });
+}
+
+if (searchBackButton) {
+  searchBackButton.addEventListener("click", (event) => {
+    event.stopPropagation();
     closeSearchDropdown();
   });
 }

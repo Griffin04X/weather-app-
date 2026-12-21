@@ -64,6 +64,10 @@
   border-bottom: 1px solid #EAEAEA;
 }
 
+.search-back-button {
+  display: none;
+}
+
 .search-overlay {
   position: fixed;
   inset: 0;
