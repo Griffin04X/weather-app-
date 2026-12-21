@@ -8,253 +8,395 @@ const searchOverlay = document.querySelector(".search-overlay");
 const weatherIconElement = document.querySelector(".weather-icon");
 const temperatureElement = document.querySelector(".temperature");
 const conditionElement = document.querySelector(".condition");
-const temperatureMaxValue = document.querySelector(".temperature-item.maximum span");
-const temperatureMinValue = document.querySelector(".temperature-item.minimum span");
+
+const temperatureMaxValue = document.querySelector(
+  ".temperature-item.maximum span"
+);
+
+const temperatureMinValue = document.querySelector(
+  ".temperature-item.minimum span"
+);
+
+const humidityElement = document.querySelector(
+  ".humidity-value, .humidity-number, .humidity-item .value, .humidity-item span, .humidity span, [data-weather-humidity]"
+);
+
 const forecastListElement = document.querySelector(".forecast-list");
+const pageDate = document.querySelector(".page-date");
 
 const FORECAST_ROW_COUNT = 6;
+const WEATHER_REFRESH_INTERVAL = 15 * 60 * 1000;
 
-const NIGHT_ICON_MAP = {
-  "/images/weather-forecast/Sun cloud angled rain.png":
-    "/images/night-icons/Moon cloud angled rain.png"
+const OPEN_METEO_API_URL = "https://api.open-meteo.com/v1/forecast";
+
+const WEATHER_ICON_BY_CODE = {
+  0: { day: "Sun.svg", night: "Moon stars.svg" },
+  1: { day: "Sun.svg", night: "Moon stars.svg" },
+  2: { day: "Sun cloud.svg", night: "Moon cloud.svg" },
+  3: { day: "Cloud.svg", night: "Moon cloud.svg" },
+  45: { day: "Cloud.svg", night: "Moon cloud.svg" },
+  48: { day: "Cloud.svg", night: "Moon cloud.svg" },
+  51: { day: "Cloud little rain.svg", night: "Moon cloud little rain.svg" },
+  53: { day: "Cloud mid rain(1).svg", night: "Moon cloud mid rain.svg" },
+  55: { day: "Cloud big rain.svg", night: "Moon cloud big rain.svg" },
+  56: { day: "Cloud hailstone.svg", night: "Moon cloud hailstone.svg" },
+  57: { day: "Cloud hailstone.svg", night: "Moon cloud hailstone.svg" },
+  61: { day: "Cloud little rain.svg", night: "Moon cloud little rain.svg" },
+  63: { day: "Cloud mid rain(1).svg", night: "Moon cloud mid rain.svg" },
+  65: { day: "Cloud big rain.svg", night: "Moon cloud big rain.svg" },
+  66: { day: "Cloud hailstone.svg", night: "Moon cloud hailstone.svg" },
+  67: { day: "Cloud hailstone.svg", night: "Moon cloud hailstone.svg" },
+  71: { day: "Cloud little snow.svg", night: "Moon cloud little snow.svg" },
+  73: { day: "Cloud mid snow.svg", night: "Moon cloud mid snow.svg" },
+  75: { day: "Big snow.svg", night: "Moon cloud snow.svg" },
+  77: { day: "Cloud snow.svg", night: "Moon cloud snow.svg" },
+  80: { day: "Sun cloud little rain.svg", night: "Moon cloud little rain.svg" },
+  81: { day: "Sun cloud mid rain.svg", night: "Moon cloud mid rain.svg" },
+  82: { day: "Sun cloud big rain.svg", night: "Moon cloud big rain.svg" },
+  85: { day: "Sun cloud little snow.svg", night: "Moon cloud little snow.svg" },
+  86: { day: "Sun cloud mid snow.svg", night: "Moon cloud mid snow.svg" },
+  95: { day: "Cloud zap.svg", night: "Moon cloud zap.svg" },
+  96: { day: "Cloud angled rain zap.svg", night: "Moon cloud zap.svg" },
+  99: { day: "Cloud angled rain zap.svg", night: "Moon cloud zap.svg" }
 };
 
-const NIGHT_CONDITION_ICON_MAP = {
-  "باران ملایم": "/images/night-icons/Moon cloud little rain.png",
-  "آفتابی": "/images/night-icons/Moon stars.png",
-  "ابری": "/images/night-icons/Moon cloud.png",
-  "نیمه‌ابری": "/images/night-icons/Moon cloud.png"
-};
+let weatherRefreshIntervalId = null;
+let persianDateTimeoutId = null;
+let weatherRequestId = 0;
 
-const NIGHT_FORECAST_ICON_MAP = {
-  "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png":
-    "/images/night-icons/Moon cloud little rain.png",
-  "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png":
-    "/images/night-icons/Moon cloud mid rain.png",
-  "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png":
-    "/images/night-icons/Moon cloud snow.png",
-  "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png":
-    "/images/night-icons/Moon cloud.png",
-  "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png":
-    "/images/night-icons/Moon stars.png",
-  "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png":
-    "/images/night-icons/Moon.png"
-};
-
-let themeIntervalId = null;
+// City coordinates
 
 const citySuggestions = [
   {
     name: "تهران، تهران",
-    condition: "باران ملایم",
     latitude: 35.69,
     longitude: 51.39
   },
   {
     name: "شیراز، فارس",
-    condition: "آفتابی",
     latitude: 29.59,
     longitude: 52.58
   },
   {
     name: "شیروان، خراسان شمالی",
-    condition: "ابری",
     latitude: 37.44,
     longitude: 60.83
   },
   {
     name: "شیرگاه، مازندران",
-    condition: "باران ملایم",
     latitude: 36.64,
     longitude: 53.52
   },
   {
     name: "شیرود، مازندران",
-    condition: "نیمه‌ابری",
     latitude: 36.45,
     longitude: 53.22
   }
 ];
 
-const staticWeatherData = {
-  "تهران، تهران": {
-    temperature: 14,
-    condition: "باران ملایم",
-    temperatureMaximum: 21,
-    temperatureMinimum: 17,
-    icon: "/images/weather-forecast/Sun cloud angled rain.png",
-    forecast: [
-      { day: "چهارشنبه", min: 11, max: 18, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
-      { day: "پنج‌شنبه", min: 10, max: 15, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
-      { day: "جمعه", min: 7, max: 12, icon: "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png" },
-      { day: "شنبه", min: 5, max: 9, icon: "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png" },
-      { day: "یک‌شنبه", min: 11, max: 14, icon: "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png" },
-      { day: "دوشنبه", min: 17, max: 24, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
-    ]
-  },
+// Weather data received from API
 
-  "شیراز، فارس": {
-    temperature: 26,
-    condition: "آفتابی",
-    temperatureMaximum: 31,
-    temperatureMinimum: 18,
-    icon: "/images/weather-forecast/Sun cloud angled rain.png",
-    forecast: [
-      { day: "چهارشنبه", min: 17, max: 30, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
-      { day: "پنج‌شنبه", min: 18, max: 32, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
-      { day: "جمعه", min: 16, max: 29, icon: "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png" },
-      { day: "شنبه", min: 15, max: 28, icon: "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png" },
-      { day: "یک‌شنبه", min: 16, max: 30, icon: "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png" },
-      { day: "دوشنبه", min: 18, max: 31, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
-    ]
-  },
+const savedCity = localStorage.getItem("city");
 
-  "شیروان، خراسان شمالی": {
-    temperature: 16,
-    condition: "ابری",
-    temperatureMaximum: 20,
-    temperatureMinimum: 11,
-    icon: "/images/weather-forecast/Sun cloud angled rain.png",
-    forecast: [
-      { day: "چهارشنبه", min: 10, max: 19, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
-      { day: "پنج‌شنبه", min: 9, max: 18, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
-      { day: "جمعه", min: 8, max: 16, icon: "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png" },
-      { day: "شنبه", min: 9, max: 17, icon: "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png" },
-      { day: "یک‌شنبه", min: 11, max: 20, icon: "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png" },
-      { day: "دوشنبه", min: 12, max: 21, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
-    ]
-  },
-
-  "شیرگاه، مازندران": {
-    temperature: 18,
-    condition: "باران ملایم",
-    temperatureMaximum: 22,
-    temperatureMinimum: 15,
-    icon: "/images/weather-forecast/Sun cloud angled rain.png",
-    forecast: [
-      { day: "چهارشنبه", min: 15, max: 21, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
-      { day: "پنج‌شنبه", min: 14, max: 20, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
-      { day: "جمعه", min: 13, max: 19, icon: "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png" },
-      { day: "شنبه", min: 14, max: 20, icon: "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png" },
-      { day: "یک‌شنبه", min: 15, max: 22, icon: "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png" },
-      { day: "دوشنبه", min: 16, max: 23, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
-    ]
-  },
-
-  "شیرود، مازندران": {
-    temperature: 20,
-    condition: "نیمه‌ابری",
-    temperatureMaximum: 24,
-    temperatureMinimum: 16,
-    icon: "/images/weather-forecast/Sun cloud angled rain.png",
-    forecast: [
-      { day: "چهارشنبه", min: 16, max: 23, icon: "/images/weather-forecast/0fcc6d581c9fe6e95898193c9f435de269bd9a97.png" },
-      { day: "پنج‌شنبه", min: 15, max: 22, icon: "/images/weather-forecast/19ea3b4a1d0acf4dfd65de72c6b0f2a9c92cbd32.png" },
-      { day: "جمعه", min: 15, max: 21, icon: "/images/weather-forecast/29e8b8ca20a98608ad7247e9bd06193fed3da2d9.png" },
-      { day: "شنبه", min: 14, max: 21, icon: "/images/weather-forecast/516adad26a0e5ba7e18d83ce1687c5fd36ac7f44.png" },
-      { day: "یک‌شنبه", min: 16, max: 23, icon: "/images/weather-forecast/6c2d9227953b17aefc826f9149152747dac84ebe.png" },
-      { day: "دوشنبه", min: 17, max: 24, icon: "/images/weather-forecast/e83bcbf037c8d12a6255507802fc305f3573589c.png" }
-    ]
-  }
-};
-
-const initialCityName = searchInput && staticWeatherData[searchInput.value]
-  ? searchInput.value
-  : "تهران، تهران";
+const initialCityName =
+  citySuggestions.some((city) => city.name === savedCity)
+    ? savedCity
+    : "تهران، تهران";
 
 const weather = {
   city: initialCityName,
-  temperature: staticWeatherData[initialCityName].temperature,
-  condition: staticWeatherData[initialCityName].condition,
-  temperatureMaximum: staticWeatherData[initialCityName].temperatureMaximum,
-  temperatureMinimum: staticWeatherData[initialCityName].temperatureMinimum,
-  icon: staticWeatherData[initialCityName].icon,
-  forecast: staticWeatherData[initialCityName].forecast.slice(0, FORECAST_ROW_COUNT)
+
+  temperature: null,
+  condition: "در حال دریافت اطلاعات...",
+
+  temperatureMaximum: null,
+  temperatureMinimum: null,
+
+  humidity: null,
+
+  weatherCode: null,
+
+  isDay: null,
+  timezone: "Asia/Tehran",
+
+  forecast: []
 };
+
+// Persian digits
+
+function toPersianDigits(value) {
+  const persianDigits = [
+    "۰", "۱", "۲", "۳", "۴",
+    "۵", "۶", "۷", "۸", "۹"
+  ];
+
+  return String(value).replace(/\d/g, (digit) => {
+    return persianDigits[Number(digit)];
+  });
+}
+
+function formatDegree(value) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) {
+    return "--°";
+  }
+
+  return `${toPersianDigits(Math.round(value))}°`;
+}
+
+// WMO weather code to Persian condition
+
+function getWeatherCondition(code, isDay = true) {
+  switch (code) {
+    case 0:
+      return isDay ? "آفتابی" : "صاف";
+
+    case 1:
+      return isDay ? "عمدتاً آفتابی" : "عمدتاً صاف";
+
+    case 2:
+      return "نیمه‌ابری";
+
+    case 3:
+      return "ابری";
+
+    case 45:
+    case 48:
+      return "مه‌آلود";
+
+    case 51:
+      return "نم‌نم باران";
+
+    case 53:
+    case 55:
+      return "باران ملایم";
+
+    case 56:
+    case 57:
+      return "باران یخ‌زن";
+
+    case 61:
+    case 63:
+      return "بارانی";
+
+    case 65:
+      return "باران شدید";
+
+    case 66:
+    case 67:
+      return "باران یخ‌زن";
+
+    case 71:
+    case 73:
+      return "برفی";
+
+    case 75:
+      return "برف شدید";
+
+    case 77:
+      return "دانه‌های برف";
+
+    case 80:
+    case 81:
+      return "رگبار باران";
+
+    case 82:
+      return "رگبار شدید";
+
+    case 85:
+    case 86:
+      return "رگبار برف";
+
+    case 95:
+      return "رعدوبرق";
+
+    case 96:
+    case 99:
+      return "رعدوبرق و تگرگ";
+
+    default:
+      return "نامشخص";
+  }
+}
+
+// WMO weather code to the matching day or night SVG
+
+function getWeatherIcon(code, isNight = false) {
+  const icon = WEATHER_ICON_BY_CODE[code] || WEATHER_ICON_BY_CODE[3];
+  const fileName = isNight ? icon.night : icon.day;
+
+  return `/images/weather-forecast/${fileName}`;
+}
 
 function isNightTime(date = new Date()) {
   const hour = date.getHours();
   return hour >= 18 || hour < 6;
 }
 
-function resolveWeatherIcon(dayIcon, isNight = isNightTime(), condition = weather.condition) {
-  if (!dayIcon || !isNight) {
-    return dayIcon;
-  }
+// Open-Meteo API request
 
-  if (condition && NIGHT_CONDITION_ICON_MAP[condition]) {
-    return NIGHT_CONDITION_ICON_MAP[condition];
-  }
+async function loadCityWeather(cityName) {
+  const city = citySuggestions.find((item) => {
+    return item.name === cityName;
+  });
 
-  return NIGHT_ICON_MAP[dayIcon] || dayIcon;
-}
-
-function resolveForecastIcon(dayIcon, isNight = isNightTime()) {
-  if (!dayIcon || !isNight) {
-    return dayIcon;
-  }
-
-  return NIGHT_FORECAST_ICON_MAP[dayIcon] || dayIcon;
-}
-
-function applyThemeBySystemTime() {
-  const nightActive = isNightTime();
-
-  if (weatherPage) {
-    weatherPage.classList.toggle("night", nightActive);
-  }
-
-  if (weatherIconElement && weather.icon) {
-    const resolvedSrc = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
-    weatherIconElement.src = encodeURI(resolvedSrc);
-  }
-}
-
-function startThemeScheduler() {
-  applyThemeBySystemTime();
-
-  if (themeIntervalId !== null) {
-    clearInterval(themeIntervalId);
-  }
-
-  themeIntervalId = window.setInterval(() => {
-    renderWeather();
-  }, 60 * 60 * 1000);
-}
-
-function toPersianDigits(value) {
-  const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-  return String(value).replace(/\d/g, (digit) => persianDigits[Number(digit)]);
-}
-
-function formatDegree(value) {
-  return `${toPersianDigits(value)}°`;
-}
-
-function selectCityWeather(cityName, fallbackCondition) {
-  const cityData = staticWeatherData[cityName];
-
-  if (cityData) {
-    weather.city = cityName;
-    weather.condition = cityData.condition;
-    weather.temperatureMinimum = cityData.temperatureMinimum;
-    weather.temperatureMaximum = cityData.temperatureMaximum;
-    weather.temperature = cityData.temperature;
-    weather.icon = cityData.icon;
-    weather.forecast = cityData.forecast.slice(0, FORECAST_ROW_COUNT);
+  if (!city) {
+    console.error("City not found:", cityName);
     return;
   }
 
-  const defaultData = staticWeatherData[initialCityName];
+  const requestId = ++weatherRequestId;
 
-  weather.city = cityName;
-  weather.condition = fallbackCondition || defaultData.condition;
-  weather.temperatureMinimum = defaultData.temperatureMinimum;
-  weather.temperatureMaximum = defaultData.temperatureMaximum;
-  weather.temperature = defaultData.temperature;
-  weather.icon = defaultData.icon;
-  weather.forecast = defaultData.forecast.slice(0, FORECAST_ROW_COUNT);
+  weather.city = city.name;
+  
+  localStorage.setItem("city", city.name);
+
+  if (searchInput) {
+    searchInput.value = city.name;
+  }
+
+  if (weatherPage) {
+    weatherPage.classList.add("is-loading");
+  }
+
+  try {
+    const url = new URL(OPEN_METEO_API_URL);
+
+    url.searchParams.set("latitude", city.latitude);
+    url.searchParams.set("longitude", city.longitude);
+
+    url.searchParams.set(
+      "current",
+      "temperature_2m,relative_humidity_2m,weather_code,is_day"
+    );
+
+    url.searchParams.set(
+      "daily",
+      "weather_code,temperature_2m_max,temperature_2m_min"
+    );
+
+    url.searchParams.set("timezone", "auto");
+    url.searchParams.set("forecast_days", "7");
+    url.searchParams.set("temperature_unit", "celsius");
+
+    const response = await fetch(url.toString(), {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.current || !data.daily) {
+      throw new Error("Invalid weather data received.");
+    }
+
+    // Ignore outdated requests
+
+    if (requestId !== weatherRequestId) {
+      return;
+    }
+
+    const current = data.current;
+    const daily = data.daily;
+
+    // Current weather information
+
+    weather.temperature = current.temperature_2m;
+
+    weather.humidity = current.relative_humidity_2m;
+
+    weather.weatherCode = current.weather_code;
+
+    weather.isDay = current.is_day === 1;
+
+    weather.condition = getWeatherCondition(
+      current.weather_code,
+      weather.isDay
+    );
+
+    weather.timezone = data.timezone || "Asia/Tehran";
+
+    // Today's minimum and maximum temperatures
+
+    weather.temperatureMaximum =
+      daily.temperature_2m_max[0];
+
+    weather.temperatureMinimum =
+      daily.temperature_2m_min[0];
+
+    // Daily forecast information
+
+    weather.forecast = daily.time
+      .slice(0, FORECAST_ROW_COUNT)
+      .map((date, index) => {
+        const weatherCode = daily.weather_code[index];
+
+        return {
+          date: date,
+
+          min: daily.temperature_2m_min[index],
+
+          max: daily.temperature_2m_max[index],
+
+          weatherCode: weatherCode,
+
+          day: getPersianWeekday(date, weather.timezone)
+        };
+      });
+
+    renderWeather();
+
+    saveWeatherCache();
+
+    setApiStatus("");
+
+  } catch (error) {
+    if (requestId !== weatherRequestId) {
+      return;
+    }
+
+    console.error("Failed to load weather:", error);
+
+    setApiStatus(
+      "دریافت اطلاعات آب‌وهوا ناموفق بود. اتصال اینترنت را بررسی کنید."
+    );
+
+  } finally {
+    if (requestId === weatherRequestId && weatherPage) {
+      weatherPage.classList.remove("is-loading");
+    }
+  }
 }
+
+// API status message (optional HTML element)
+
+function setApiStatus(message) {
+  const statusElement = document.querySelector(
+    ".weather-status, .weather-error"
+  );
+
+  if (statusElement) {
+    statusElement.textContent = message;
+  }
+}
+
+// Persian weekday from API date
+
+function getPersianWeekday(dateString, timezone) {
+  const date = new Date(`${dateString}T12:00:00`);
+
+  const formatter = new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian",
+    weekday: "long",
+    timeZone: timezone
+  });
+
+  return formatter.format(date);
+}
+
+// Create forecast row
 
 function createForecastRowElement() {
   const rowElement = document.createElement("div");
@@ -264,10 +406,12 @@ function createForecastRowElement() {
   temperaturesContainer.className = "forecast-temperatures";
 
   const minTempElement = document.createElement("span");
-  minTempElement.className = "forecast-temperature forecast-minimum";
+  minTempElement.className =
+    "forecast-temperature forecast-minimum";
 
   const maxTempElement = document.createElement("span");
-  maxTempElement.className = "forecast-temperature forecast-maximum";
+  maxTempElement.className =
+    "forecast-temperature forecast-maximum";
 
   temperaturesContainer.appendChild(minTempElement);
   temperaturesContainer.appendChild(maxTempElement);
@@ -290,6 +434,8 @@ function createForecastRowElement() {
   return rowElement;
 }
 
+// Render forecast rows
+
 function renderForecastRows(forecastItems) {
   if (!forecastListElement) {
     return;
@@ -297,31 +443,50 @@ function renderForecastRows(forecastItems) {
 
   forecastListElement.replaceChildren();
 
-  const nightActive = isNightTime();
+  const nightActive =
+    weather.isDay === null
+      ? isNightTime()
+      : !weather.isDay;
+
   const itemsToRender = Array.isArray(forecastItems)
     ? forecastItems.slice(0, FORECAST_ROW_COUNT)
     : [];
 
   for (let i = 0; i < itemsToRender.length; i += 1) {
     const dayItem = itemsToRender[i];
+
     const rowElement = createForecastRowElement();
 
-    const minTempElement = rowElement.querySelector(".forecast-minimum");
-    const maxTempElement = rowElement.querySelector(".forecast-maximum");
-    const iconImg = rowElement.querySelector(".forecast-weather-icon img");
-    const dayElement = rowElement.querySelector(".forecast-day");
+    const minTempElement = rowElement.querySelector(
+      ".forecast-minimum"
+    );
+
+    const maxTempElement = rowElement.querySelector(
+      ".forecast-maximum"
+    );
+
+    const iconImg = rowElement.querySelector(
+      ".forecast-weather-icon img"
+    );
+
+    const dayElement = rowElement.querySelector(
+      ".forecast-day"
+    );
 
     if (minTempElement) {
-      minTempElement.textContent = `${formatDegree(dayItem.min)} حداقل`;
+      minTempElement.textContent =
+        `${formatDegree(dayItem.min)} حداقل`;
     }
 
     if (maxTempElement) {
-      maxTempElement.textContent = `${formatDegree(dayItem.max)} حداکثر`;
+      maxTempElement.textContent =
+        `${formatDegree(dayItem.max)} حداکثر`;
     }
 
     if (iconImg) {
-      const resolvedSrc = resolveForecastIcon(dayItem.icon, nightActive);
-      iconImg.src = encodeURI(resolvedSrc);
+      iconImg.src = encodeURI(
+        getWeatherIcon(dayItem.weatherCode, nightActive)
+      );
       iconImg.alt = dayItem.day || "";
     }
 
@@ -338,13 +503,19 @@ function renderForecastRows(forecastItems) {
     if (i < itemsToRender.length - 1) {
       const dividerElement = document.createElement("div");
       dividerElement.className = "forecast-divider";
+
       forecastListElement.appendChild(dividerElement);
     }
   }
 }
 
+// Render current weather
+
 function renderWeather() {
-  const nightActive = isNightTime();
+  const nightActive =
+    weather.isDay === null
+      ? isNightTime()
+      : !weather.isDay;
 
   if (weatherPage) {
     weatherPage.classList.toggle("night", nightActive);
@@ -354,13 +525,16 @@ function renderWeather() {
     searchInput.value = weather.city;
   }
 
-  if (weatherIconElement && weather.icon) {
-    const resolvedSrc = resolveWeatherIcon(weather.icon, nightActive, weather.condition);
-    weatherIconElement.src = encodeURI(resolvedSrc);
+  if (weatherIconElement && weather.weatherCode !== null) {
+    weatherIconElement.src = encodeURI(
+      getWeatherIcon(weather.weatherCode, nightActive)
+    );
   }
 
   if (temperatureElement) {
-    temperatureElement.textContent = formatDegree(weather.temperature);
+    temperatureElement.textContent = formatDegree(
+      weather.temperature
+    );
   }
 
   if (conditionElement) {
@@ -368,15 +542,28 @@ function renderWeather() {
   }
 
   if (temperatureMaxValue) {
-    temperatureMaxValue.textContent = formatDegree(weather.temperatureMaximum);
+    temperatureMaxValue.textContent = formatDegree(
+      weather.temperatureMaximum
+    );
   }
 
   if (temperatureMinValue) {
-    temperatureMinValue.textContent = formatDegree(weather.temperatureMinimum);
+    temperatureMinValue.textContent = formatDegree(
+      weather.temperatureMinimum
+    );
+  }
+
+  if (humidityElement) {
+    humidityElement.textContent =
+      weather.humidity === null
+        ? "--%"
+        : `${toPersianDigits(Math.round(weather.humidity))}%`;
   }
 
   renderForecastRows(weather.forecast);
 }
+
+// Search dropdown
 
 function openSearchDropdown() {
   if (searchWrapper) {
@@ -398,6 +585,8 @@ function closeSearchDropdown() {
   }
 }
 
+// City selection
+
 function createSuggestionItem(cityItem) {
   const itemElement = document.createElement("div");
   itemElement.className = "search-suggestion";
@@ -406,16 +595,31 @@ function createSuggestionItem(cityItem) {
   nameElement.className = "search-suggestion-name";
   nameElement.textContent = cityItem.name;
 
-  const iconSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const iconSvg = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg"
+  );
+
   iconSvg.setAttribute("class", "search-suggestion-icon");
   iconSvg.setAttribute("viewBox", "0 0 24 24");
   iconSvg.setAttribute("fill", "none");
   iconSvg.setAttribute("aria-hidden", "true");
 
-  const pinPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  pinPath.setAttribute("d", "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z");
+  const pinPath = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "path"
+  );
 
-  const pinCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  pinPath.setAttribute(
+    "d",
+    "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+  );
+
+  const pinCircle = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "circle"
+  );
+
   pinCircle.setAttribute("cx", "12");
   pinCircle.setAttribute("cy", "10");
   pinCircle.setAttribute("r", "2.5");
@@ -428,8 +632,9 @@ function createSuggestionItem(cityItem) {
 
   itemElement.addEventListener("click", (event) => {
     event.stopPropagation();
-    selectCityWeather(cityItem.name, cityItem.condition);
-    renderWeather();
+
+    loadCityWeather(cityItem.name);
+
     closeSearchDropdown();
   });
 
@@ -441,17 +646,21 @@ function renderSuggestions() {
     return;
   }
 
-  searchSuggestionsContainer.innerHTML = "";
+  searchSuggestionsContainer.replaceChildren();
 
   for (const city of citySuggestions) {
-    const suggestionEl = createSuggestionItem(city);
-    searchSuggestionsContainer.appendChild(suggestionEl);
+    const suggestionElement = createSuggestionItem(city);
+
+    searchSuggestionsContainer.appendChild(suggestionElement);
   }
 }
+
+// Search event listeners
 
 if (searchBox) {
   searchBox.addEventListener("click", (event) => {
     event.stopPropagation();
+
     openSearchDropdown();
   });
 }
@@ -459,6 +668,7 @@ if (searchBox) {
 if (searchInput) {
   searchInput.addEventListener("click", (event) => {
     event.stopPropagation();
+
     openSearchDropdown();
   });
 }
@@ -481,9 +691,77 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-renderSuggestions();
-renderWeather();
-startThemeScheduler();
+// Remember the last weather, so on page load the page already looks
+// like the final result (day/night, data) while the loading overlay is shown
+
+const WEATHER_CACHE_KEY = "weather-last-state";
+const WEATHER_CACHE_MAX_AGE = 3 * 60 * 60 * 1000;
+
+function saveWeatherCache() {
+  try {
+    localStorage.setItem(
+      WEATHER_CACHE_KEY,
+      JSON.stringify({
+        savedAt: Date.now(),
+        weather: weather
+      })
+    );
+  } catch (error) {
+    // Storage may be unavailable; the page still works without it
+  }
+}
+
+function restoreWeatherCache() {
+  let cached = null;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY));
+
+    if (saved && saved.weather && Date.now() - saved.savedAt < WEATHER_CACHE_MAX_AGE) {
+      cached = saved.weather;
+    }
+  } catch (error) {
+    cached = null;
+  }
+
+  // Same city and complete data: show the full last result right away
+  if (
+    cached &&
+    cached.city === initialCityName &&
+    cached.temperature !== null &&
+    Array.isArray(cached.forecast)
+  ) {
+    Object.assign(weather, cached);
+    renderWeather();
+    return;
+  }
+
+  // Otherwise at least start with the right day/night theme
+  const nightNow =
+    cached && typeof cached.isDay === "boolean"
+      ? !cached.isDay
+      : isNightTime();
+
+  if (weatherPage) {
+    weatherPage.classList.toggle("night", nightNow);
+  }
+}
+
+// Refresh weather automatically
+
+function startWeatherScheduler() {
+  if (weatherRefreshIntervalId !== null) {
+    clearInterval(weatherRefreshIntervalId);
+  }
+
+  weatherRefreshIntervalId = window.setInterval(() => {
+    loadCityWeather(weather.city);
+  }, WEATHER_REFRESH_INTERVAL);
+
+  loadCityWeather(initialCityName);
+}
+
+// Persian date
 
 function getPersianDate() {
   const date = new Date();
@@ -497,10 +775,65 @@ function getPersianDate() {
   });
 
   const parts = formatter.formatToParts(date);
-  const value = (type) => parts.find((part) => part.type === type).value;
+
+  const value = (type) => {
+    return parts.find((part) => part.type === type)?.value || "";
+  };
 
   return `${value("weekday")} ${value("day")} ${value("month")} ${value("year")}`;
 }
 
-const pageDate = document.querySelector(".page-date");
-pageDate.textContent = getPersianDate();
+// Update Persian date at midnight
+
+function startPersianDateScheduler() {
+  if (!pageDate) {
+    return;
+  }
+
+  function updatePersianDate() {
+    pageDate.textContent = getPersianDate();
+  }
+
+  function scheduleNextUpdate() {
+    if (persianDateTimeoutId !== null) {
+      clearTimeout(persianDateTimeoutId);
+    }
+
+    const now = new Date();
+
+    const nextMidnight = new Date(now);
+
+    nextMidnight.setHours(24, 0, 0, 0);
+
+    const timeUntilMidnight =
+      nextMidnight.getTime() - now.getTime();
+
+    persianDateTimeoutId = window.setTimeout(() => {
+      updatePersianDate();
+
+      scheduleNextUpdate();
+    }, timeUntilMidnight);
+  }
+
+  updatePersianDate();
+
+  scheduleNextUpdate();
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      updatePersianDate();
+
+      scheduleNextUpdate();
+    }
+  });
+}
+
+
+
+renderSuggestions();
+
+startPersianDateScheduler();
+
+restoreWeatherCache();
+
+startWeatherScheduler();

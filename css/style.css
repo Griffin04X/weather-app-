@@ -598,3 +598,31 @@ body {
 .forecast-row:nth-child(11) {
   order: 10;
 }
+
+/* ===== Loading spinner ===== */
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.weather-page.is-loading .loading-overlay {
+  display: flex;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  animation: weather-spin 1s steps(8) infinite;
+}
+
+@keyframes weather-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
