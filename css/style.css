@@ -4,8 +4,15 @@
   font-family: 'Vazirmatn', sans-serif;
 }
 
+html,
 body {
-  min-width: 1440px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 0;
   min-height: 100vh;
   background: linear-gradient(
     167.44deg,
@@ -20,8 +27,9 @@ body {
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  min-width: 1440px;
+  min-width: 0;
   height: 100vh;
+  height: 100dvh;
   min-height: 844px;
   margin: 0;
   padding: 68px 58px;
@@ -105,6 +113,24 @@ body {
   color: #FFFFFF;
   white-space: nowrap;
   flex: none;
+}
+
+.weather-status {
+  position: absolute;
+  top: 126px;
+  left: 50%;
+  z-index: 12;
+  min-height: 24px;
+  transform: translateX(-50%);
+  color: #FFFFFF;
+  direction: rtl;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.weather-status:empty {
+  display: none;
 }
 
 .search-wrapper {
@@ -454,53 +480,6 @@ body {
   color: #FFFFFF;
 }
 
-.forecast-min-wed {
-  width: 53px;
-}
-
-.forecast-max-wed {
-  width: 59px;
-}
-
-.forecast-min-thu {
-  width: 55px;
-}
-
-.forecast-max-thu {
-  width: 59px;
-}
-
-.forecast-min-fri {
-  width: 54px;
-}
-
-.forecast-max-fri {
-  width: 58px;
-}
-
-.forecast-min-sat {
-  width: 54px;
-}
-
-.forecast-max-sat {
-  width: 53px;
-}
-
-.forecast-min-sun {
-  width: 54px;
-}
-
-.forecast-max-sun {
-  width: 58px;
-}
-
-.forecast-min-mon {
-  width: 58px;
-}
-
-.forecast-max-mon {
-  width: 62px;
-}
 
 .forecast-weather-icon {
   display: block;

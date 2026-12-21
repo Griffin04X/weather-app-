@@ -17,10 +17,6 @@ const temperatureMinValue = document.querySelector(
   ".temperature-item.minimum span"
 );
 
-const humidityElement = document.querySelector(
-  ".humidity-value, .humidity-number, .humidity-item .value, .humidity-item span, .humidity span, [data-weather-humidity]"
-);
-
 const forecastListElement = document.querySelector(".forecast-list");
 const pageDate = document.querySelector(".page-date");
 
@@ -80,7 +76,7 @@ const citySuggestions = [
   {
     name: "شیروان، خراسان شمالی",
     latitude: 37.44,
-    longitude: 60.83
+    longitude: 57.93
   },
   {
     name: "شیرگاه، مازندران",
@@ -96,7 +92,13 @@ const citySuggestions = [
 
 // Weather data received from API
 
-const savedCity = localStorage.getItem("city");
+let savedCity = null;
+
+try {
+  savedCity = localStorage.getItem("city");
+} catch (error) {
+  console.warn("Could not read the saved city from local storage:", error);
+}
 
 const initialCityName =
   citySuggestions.some((city) => city.name === savedCity)
@@ -111,8 +113,6 @@ const weather = {
 
   temperatureMaximum: null,
   temperatureMinimum: null,
-
-  humidity: null,
 
   weatherCode: null,
 
@@ -224,7 +224,7 @@ function getWeatherIcon(code, isNight = false) {
   const icon = WEATHER_ICON_BY_CODE[code] || WEATHER_ICON_BY_CODE[3];
   const fileName = isNight ? icon.night : icon.day;
 
-  return `/images/weather-forecast/${fileName}`;
+  return `images/weather-forecast/${fileName}`;
 }
 
 function isNightTime(date = new Date()) {
@@ -247,8 +247,12 @@ async function loadCityWeather(cityName) {
   const requestId = ++weatherRequestId;
 
   weather.city = city.name;
-  
-  localStorage.setItem("city", city.name);
+
+  try {
+    localStorage.setItem("city", city.name);
+  } catch (error) {
+    console.warn("Could not save the selected city to local storage:", error);
+  }
 
   if (searchInput) {
     searchInput.value = city.name;
@@ -266,7 +270,7 @@ async function loadCityWeather(cityName) {
 
     url.searchParams.set(
       "current",
-      "temperature_2m,relative_humidity_2m,weather_code,is_day"
+      "temperature_2m,weather_code,is_day"
     );
 
     url.searchParams.set(
@@ -288,7 +292,14 @@ async function loadCityWeather(cityName) {
 
     const data = await response.json();
 
-    if (!data.current || !data.daily) {
+    if (
+      !data.current ||
+      !data.daily ||
+      !Array.isArray(data.daily.time) ||
+      !Array.isArray(data.daily.weather_code) ||
+      !Array.isArray(data.daily.temperature_2m_max) ||
+      !Array.isArray(data.daily.temperature_2m_min)
+    ) {
       throw new Error("Invalid weather data received.");
     }
 
@@ -304,8 +315,6 @@ async function loadCityWeather(cityName) {
     // Current weather information
 
     weather.temperature = current.temperature_2m;
-
-    weather.humidity = current.relative_humidity_2m;
 
     weather.weatherCode = current.weather_code;
 
@@ -373,9 +382,7 @@ async function loadCityWeather(cityName) {
 // API status message (optional HTML element)
 
 function setApiStatus(message) {
-  const statusElement = document.querySelector(
-    ".weather-status, .weather-error"
-  );
+  const statusElement = document.querySelector(".weather-status");
 
   if (statusElement) {
     statusElement.textContent = message;
@@ -443,11 +450,6 @@ function renderForecastRows(forecastItems) {
 
   forecastListElement.replaceChildren();
 
-  const nightActive =
-    weather.isDay === null
-      ? isNightTime()
-      : !weather.isDay;
-
   const itemsToRender = Array.isArray(forecastItems)
     ? forecastItems.slice(0, FORECAST_ROW_COUNT)
     : [];
@@ -485,7 +487,7 @@ function renderForecastRows(forecastItems) {
 
     if (iconImg) {
       iconImg.src = encodeURI(
-        getWeatherIcon(dayItem.weatherCode, nightActive)
+        getWeatherIcon(dayItem.weatherCode)
       );
       iconImg.alt = dayItem.day || "";
     }
@@ -551,13 +553,6 @@ function renderWeather() {
     temperatureMinValue.textContent = formatDegree(
       weather.temperatureMinimum
     );
-  }
-
-  if (humidityElement) {
-    humidityElement.textContent =
-      weather.humidity === null
-        ? "--%"
-        : `${toPersianDigits(Math.round(weather.humidity))}%`;
   }
 
   renderForecastRows(weather.forecast);
@@ -641,14 +636,18 @@ function createSuggestionItem(cityItem) {
   return itemElement;
 }
 
-function renderSuggestions() {
+function renderSuggestions(query = "") {
   if (!searchSuggestionsContainer) {
     return;
   }
 
   searchSuggestionsContainer.replaceChildren();
 
-  for (const city of citySuggestions) {
+  const matchingCities = citySuggestions.filter((city) => {
+    return city.name.includes(query.trim());
+  });
+
+  for (const city of matchingCities) {
     const suggestionElement = createSuggestionItem(city);
 
     searchSuggestionsContainer.appendChild(suggestionElement);
@@ -669,6 +668,11 @@ if (searchInput) {
   searchInput.addEventListener("click", (event) => {
     event.stopPropagation();
 
+    openSearchDropdown();
+  });
+
+  searchInput.addEventListener("input", () => {
+    renderSuggestions(searchInput.value);
     openSearchDropdown();
   });
 }
