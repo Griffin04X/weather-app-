@@ -1,0 +1,14 @@
+:root {
+  --color-white: #FFFFFF;
+  --color-accent: #33AEDF;
+  --color-text: #171717;
+  --color-border: #EAEAEA;
+  --color-minimum: #D7F0FF;
+
+  --sky-top: #0B7DA1;
+  --sky-middle: #33AADD;
+  --sky-bottom: #2DC8EA;
+
+  --font-main: 'Vazirmatn', sans-serif;
+  --font-search: 'IRANSansX', sans-serif;
+}
