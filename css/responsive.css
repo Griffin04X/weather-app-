@@ -1,6 +1,5 @@
 @media (min-width: 769px) and (max-width: 1439px) {
   .weather-page {
-    min-width: 0;
     padding: 48px 32px;
   }
 
@@ -20,14 +19,6 @@
 
   .weather-forecast {
     width: auto;
-    min-width: 0;
-  }
-
-  .forecast-header,
-  .forecast-list,
-  .forecast-row,
-  .forecast-divider {
-    width: 100%;
   }
 }
 
@@ -38,10 +29,6 @@
     min-height: 100dvh;
     padding: 32px;
     gap: 32px;
-  }
-
-  .page-header {
-    height: 50px;
   }
 
   .container {
@@ -59,35 +46,18 @@
     height: auto;
   }
 
-  .forecast-list {
-    height: auto;
-  }
-
-  .forecast-row {
-    height: 40px;
-  }
-
   .weather-status {
     top: 100px;
   }
 }
 
 @media (max-width: 768px) {
-  body {
-    min-width: 0;
-    width: 100%;
-    overflow-x: hidden;
-  }
-
   .weather-page {
-    min-width: 0;
-    width: 100%;
     height: auto;
     min-height: 100vh;
     min-height: 100dvh;
     padding: 20px 16px 28px;
     gap: 20px;
-    overflow-x: hidden;
   }
 
   .background-waves {
@@ -113,19 +83,14 @@
 
   .page-header {
     flex-direction: column-reverse;
-    align-items: center;
-    justify-content: flex-start;
-    max-width: 100%;
     height: auto;
     gap: 16px;
   }
 
   .page-date {
     min-width: 0;
-    height: auto;
     font-size: 14px;
     line-height: 22px;
-    text-align: center;
   }
 
   .weather-status {
@@ -138,12 +103,7 @@
     height: 44px;
   }
 
-  .search-back-button {
-    display: none;
-  }
-
   .search-box {
-    width: 100%;
     height: 44px;
     padding: 10px 16px 10px 18px;
   }
@@ -160,24 +120,20 @@
 
   .container {
     flex-direction: column;
+    flex-grow: 1;
     align-items: center;
-    justify-content: flex-start;
     gap: 24px;
-    max-width: 100%;
     height: auto;
-    flex: 1 1 auto;
   }
 
   .current-weather {
     width: 100%;
-    height: auto;
     padding: 8px 0 0;
     gap: 4px;
   }
 
   .weather-content {
     width: 100%;
-    height: auto;
   }
 
   .weather-icon {
@@ -186,39 +142,25 @@
   }
 
   .weather-info {
-    width: 100%;
-    height: auto;
     gap: 8px;
   }
 
-  .temperature-condition {
-    width: auto;
-    height: auto;
-  }
-
   .temperature {
-    width: auto;
-    height: auto;
     font-size: 36px;
     line-height: 48px;
   }
 
   .condition {
-    width: auto;
-    height: auto;
     font-size: 16px;
     line-height: 24px;
   }
 
   .temperature-range {
-    width: auto;
-    height: auto;
     gap: 24px;
   }
 
   .temperature-item {
     width: auto;
-    height: auto;
     font-size: 14px;
     line-height: 22px;
   }
@@ -228,18 +170,10 @@
     height: auto;
     padding: 16px 18px;
     gap: 14px;
-    align-self: stretch;
-  }
-
-  .forecast-header {
-    width: 100%;
-    height: auto;
-    gap: 8px;
   }
 
   .forecast-title {
     width: auto;
-    height: auto;
     font-size: 14px;
     line-height: 22px;
   }
@@ -250,28 +184,21 @@
   }
 
   .forecast-list {
-    width: 100%;
-    height: auto;
     gap: 10px;
   }
 
   .forecast-row {
-    width: 100%;
     height: 36px;
     gap: 12px;
   }
 
   .forecast-temperatures {
+    flex-grow: 1;
     width: auto;
-    height: auto;
     gap: 16px;
-    flex: 1 1 auto;
-    justify-content: flex-start;
   }
 
   .forecast-temperature {
-    width: auto;
-    height: auto;
     font-size: 12px;
     line-height: 18px;
   }
@@ -281,38 +208,27 @@
     height: 28px;
   }
 
-  .forecast-weather-icon img {
-    width: 28px;
-    height: 28px;
-  }
-
   .forecast-day {
+    justify-content: flex-end;
     width: 72px;
-    height: auto;
     font-size: 13px;
     line-height: 20px;
-    justify-content: flex-end;
   }
 
   .forecast-day-small {
-    height: auto;
     font-size: 12px;
     line-height: 18px;
   }
 
-  .forecast-divider {
-    width: 100%;
-  }
+  /* ===== Mobile city search ===== */
 
-  /* ===== Mobile City Search ===== */
   .search-wrapper.is-open {
     position: fixed;
     inset: 0;
     z-index: 30;
-    width: 100%;
     height: 100dvh;
     padding: 16px 16px max(24px, env(safe-area-inset-bottom));
-    background: #FFFFFF;
+    background: var(--color-white);
     overflow-y: auto;
   }
 
@@ -330,26 +246,24 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: #33AEDF;
+    color: var(--color-accent);
     font-family: sans-serif;
     font-size: 28px;
-    font-weight: 400;
     line-height: 1;
     cursor: pointer;
   }
 
   .search-wrapper.is-open .search-box {
-    width: 100%;
     height: 48px;
     padding: 12px 4px 12px 48px;
     border: none;
     border-radius: 0;
-    border-bottom: 1px solid #33AEDF;
+    border-bottom: 1px solid var(--color-accent);
     cursor: text;
   }
 
   .search-wrapper.is-open .search-input {
-    color: #171717;
+    color: var(--color-text);
     font-size: 16px;
     line-height: 24px;
     cursor: text;
@@ -357,7 +271,7 @@
 
   .search-wrapper.is-open .search-icon path,
   .search-wrapper.is-open .search-icon circle {
-    stroke: #33AEDF;
+    stroke: var(--color-accent);
   }
 
   .search-suggestions {
@@ -366,7 +280,6 @@
     padding: 8px 0;
     border-radius: 0;
     box-shadow: none;
-    background: #FFFFFF;
   }
 
   .search-suggestion {
@@ -376,10 +289,6 @@
 
   .search-suggestion-name {
     font-size: 15px;
-  }
-
-  .weather-page.is-search-open {
-    overflow: hidden;
   }
 }
 

@@ -1,8 +1,5 @@
 .weather-page.night {
-  background: linear-gradient(
-    167.44deg,
-    #08244F 0%,
-    #134CB5 47.38%,
-    #0B42AB 100%
-  );
+  --sky-top: #08244F;
+  --sky-middle: #134CB5;
+  --sky-bottom: #0B42AB;
 }

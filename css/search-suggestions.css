@@ -8,8 +8,7 @@
   width: 418px;
   max-width: calc(100vw - 32px);
   padding: 6px 20px;
-  box-sizing: border-box;
-  background: #FFFFFF;
+  background: var(--color-white);
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
@@ -34,7 +33,7 @@
 }
 
 .search-suggestion:not(:last-child) {
-  border-bottom: 1px solid #EAEAEA;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .search-suggestion:hover {
@@ -42,7 +41,7 @@
 }
 
 .search-suggestion:focus-visible {
-  outline: 2px solid #33AEDF;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -50,11 +49,11 @@
 .search-empty {
   direction: rtl;
   text-align: right;
-  font-family: 'IRANSansX', sans-serif;
+  font-family: var(--font-search);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: #171717;
+  color: var(--color-text);
 }
 
 .search-suggestion-name {
@@ -70,11 +69,11 @@
 }
 
 .search-suggestion-icon {
-  flex: 0 0 24px;
+  flex: none;
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: #33AEDF;
+  stroke: var(--color-accent);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
