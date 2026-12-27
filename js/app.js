@@ -1,4 +1,3 @@
-
 const $ = (selector) => document.querySelector(selector);
 
 const weatherPage = $(".weather-page");
@@ -113,13 +112,12 @@ function iconPath(code, isNight = false) {
   return encodeURI(`images/weather-forecast/${icon}.svg`);
 }
 
-function isNightNow() {
-  const hour = new Date().getHours();
+function isNightNow(hour) {
   return hour >= 18 || hour < 6;
 }
 
-function render() {
-  const isNight = isNightNow();
+function render(hour = new Date().getHours()) {
+  const isNight = isNightNow(hour);
   weatherPage.classList.toggle("night", isNight);
 
   let condition = "در حال دریافت اطلاعات...";
@@ -148,7 +146,7 @@ function render() {
         <span class="forecast-temperature forecast-minimum">${formatDegree(min)} حداقل</span>
         <span class="forecast-temperature forecast-maximum">${formatDegree(max)} حداکثر</span>
       </div>
-      <div class="forecast-weather-icon"><img src="${iconPath(code)}" alt=""></div>
+      <div class="forecast-weather-icon"><img src="${iconPath(code, isNight)}" alt=""></div>
       <span class="forecast-day${small}">${day}</span>
     </div>`;
   }).join('<div class="forecast-divider"></div>');
@@ -344,13 +342,11 @@ function updateDate() {
 function updatePageClock() {
   clearTimeout(clockTimer);
 
-  updateDate();
-
-  if (weatherPage.classList.contains("night") !== isNightNow()) {
-    render();
-  }
-
   const now = new Date();
+
+  updateDate();
+  render(now.getHours());
+
   const nextUpdate = new Date(now);
 
   nextUpdate.setHours(24, 0, 0, 0);
