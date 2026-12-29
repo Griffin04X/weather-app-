@@ -112,7 +112,7 @@ function iconPath(code, isNight = false) {
   return encodeURI(`images/weather-forecast/${icon}.svg`);
 }
 
-function isNightNow(hour) {
+function isNightNow(hour = new Date().getHours()) {
   return hour >= 18 || hour < 6;
 }
 
